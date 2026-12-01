@@ -1,0 +1,311 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public player or teacher profile, class membership, XP, badges, and 3D avatar customization.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\.\\-]+$" },
+        "role": { "type": "string", "enum": ["student", "teacher"] },
+        "className": { "type": "string", "maxLength": 40 },
+        "photoDataUrl": { "type": "string", "maxLength": 220000 },
+        "avatarModel": { "type": "string", "enum": ["male", "female"] },
+        "hairStyle": { "type": "string", "enum": ["spiky", "swept", "ponytail", "bob", "fade"] },
+        "jerseyStyle": { "type": "string", "enum": ["classic", "stripes", "sash", "halves"] },
+        "jerseyNumber": { "type": "number" },
+        "teamColor": { "type": "string", "maxLength": 16 },
+        "cleatColor": { "type": "string", "maxLength": 16 },
+        "profileFrame": { "type": "string", "enum": ["standard", "emerald_pro", "golden_striker", "legend_crown"] },
+        "title": { "type": "string", "maxLength": 60 },
+        "xp": { "type": "number" },
+        "badges": { "type": "array" },
+        "unlockedItems": { "type": "array" },
+        "highestScore": { "type": "number" },
+        "totalGames": { "type": "number" },
+        "totalWins": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "role", "avatarModel", "xp", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document containing email for owner and admin only.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Trusted teacher authorization record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "grantedBy", "createdAt"]
+    },
+    "LearningMaterial": {
+      "title": "LearningMaterial",
+      "description": "Teacher-created and shared learning material with access code and scheduling rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subjectId": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "subjectName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "sourceType": { "type": "string", "enum": ["text", "pdf", "docx", "pptx"] },
+        "summaryText": { "type": "string", "maxLength": 15000 },
+        "accessCode": { "type": "string", "minLength": 4, "maxLength": 16, "pattern": "^[A-Z0-9]+$" },
+        "visibility": { "type": "string", "enum": ["public", "class", "students"] },
+        "targetClass": { "type": "string", "maxLength": 40 },
+        "allowedStudentIds": { "type": "array" },
+        "scheduleStart": { "type": "string", "maxLength": 40 },
+        "scheduleEnd": { "type": "string", "maxLength": 40 },
+        "timeLimitMinutes": { "type": "number" },
+        "maxAttempts": { "type": "number" },
+        "published": { "type": "boolean" },
+        "questionCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "ownerName", "subjectId", "subjectName", "title", "accessCode", "visibility", "published", "questionCount", "createdAt", "updatedAt"]
+    },
+    "MaterialQuestion": {
+      "title": "MaterialQuestion",
+      "description": "Quiz question belonging to a specific learning material.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "materialId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 40 },
+        "prompt": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["mudah", "sedang", "sulit"] },
+        "explanation": { "type": "string", "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "materialId", "ownerId", "prompt", "options", "correctIndex", "difficulty", "explanation", "approved", "createdAt"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Approved quiz question stored in the teacher question bank.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 40 },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "prompt": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["mudah", "sedang", "sulit"] },
+        "explanation": { "type": "string", "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subjectId", "prompt", "options", "correctIndex", "difficulty", "explanation", "approved", "createdAt"]
+    },
+    "GameAttemptRecord": {
+      "title": "GameAttemptRecord",
+      "description": "Single game or challenge attempt persisted for reports and history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "playerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 40 },
+        "subjectId": { "type": "string", "maxLength": 40 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "materialTitle": { "type": "string", "maxLength": 140 },
+        "mode": { "type": "string", "enum": ["classic", "material", "time_attack", "perfect_pass", "golden_goal", "survival", "daily_challenge", "teacher_challenge"] },
+        "score": { "type": "number" },
+        "baseScore": { "type": "number" },
+        "speedBonus": { "type": "number" },
+        "goalBonus": { "type": "number" },
+        "xpEarned": { "type": "number" },
+        "lastCompletedStage": { "type": "number" },
+        "failedStage": { "type": "number" },
+        "status": { "type": "string", "enum": ["berhasil", "gagal"] },
+        "failureReason": { "type": "string", "maxLength": 32 },
+        "durationSeconds": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "playerName", "subjectId", "subjectName", "mode", "score", "lastCompletedStage", "status", "durationSeconds", "correctCount", "playedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Aggregated public leaderboard record per user and scope.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "playerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "username": { "type": "string", "maxLength": 32 },
+        "className": { "type": "string", "maxLength": 40 },
+        "subjectId": { "type": "string", "maxLength": 40 },
+        "highestScore": { "type": "number" },
+        "weeklyScore": { "type": "number" },
+        "monthlyScore": { "type": "number" },
+        "weekKey": { "type": "string", "maxLength": 16 },
+        "monthKey": { "type": "string", "maxLength": 16 },
+        "totalWins": { "type": "number" },
+        "totalGames": { "type": "number" },
+        "highestStage": { "type": "number" },
+        "xp": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "playerName", "subjectId", "highestScore", "totalWins", "totalGames", "highestStage", "isPublic", "updatedAt"]
+    },
+    "MultiplayerMatchRecord": {
+      "title": "MultiplayerMatchRecord",
+      "description": "Persisted 1v1 online multiplayer match record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomCode": { "type": "string", "maxLength": 16 },
+        "subjectId": { "type": "string", "maxLength": 40 },
+        "subjectName": { "type": "string", "maxLength": 80 },
+        "player1Id": { "type": "string", "maxLength": 128 },
+        "player1Name": { "type": "string", "maxLength": 80 },
+        "player2Id": { "type": "string", "maxLength": 128 },
+        "player2Name": { "type": "string", "maxLength": 80 },
+        "participantIds": { "type": "array" },
+        "player1Score": { "type": "number" },
+        "player2Score": { "type": "number" },
+        "winnerId": { "type": "string", "maxLength": 128 },
+        "durationSeconds": { "type": "number" },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomCode", "subjectId", "subjectName", "player1Id", "player1Name", "player2Id", "player2Name", "participantIds", "player1Score", "player2Score", "winnerId", "durationSeconds", "playedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Persisted chat message across global, class, challenge, and private channels.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "channelType": { "type": "string", "enum": ["global", "class", "challenge", "private"] },
+        "channelKey": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["student", "teacher"] },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "channelType", "channelKey", "senderId", "senderName", "senderRole", "text", "deleted", "createdAt"]
+    },
+    "ChatReport": {
+      "title": "ChatReport",
+      "description": "Moderation report submitted by a user against an inappropriate chat message.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "messageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reportedUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "messageId", "reportedUserId", "reason", "status", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User-level chat block relationship.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 260, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "blockedId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "blockerId", "blockedId", "createdAt"]
+    },
+    "MutedUser": {
+      "title": "MutedUser",
+      "description": "Teacher-enforced chat mute status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mutedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "mutedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public user profiles and 3D avatar settings (no PII)."
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII (email) isolated to owner and admin."
+    },
+    "/teachers/{uid}": {
+      "schema": { "$ref": "#/entities/TeacherRecord" },
+      "description": "Trusted teacher authorization records managed by admin."
+    },
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/LearningMaterial" },
+      "description": "Learning materials created and shared by teachers."
+    },
+    "/materials/{materialId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/MaterialQuestion" },
+      "description": "Quiz questions attached to a learning material."
+    },
+    "/question_bank/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankItem" },
+      "description": "Teacher-approved quiz question bank."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/GameAttemptRecord" },
+      "description": "Game and challenge attempt history for student and teacher reports."
+    },
+    "/leaderboard_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard summaries by overall and subject scopes."
+    },
+    "/multiplayer_matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MultiplayerMatchRecord" },
+      "description": "Persisted 1v1 online multiplayer match records."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Real-time chat messages with teacher moderation."
+    },
+    "/chat_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ChatReport" },
+      "description": "Chat moderation reports reviewed by teachers."
+    },
+    "/blocked_users/{blockId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Per-user chat block list."
+    },
+    "/muted_users/{uid}": {
+      "schema": { "$ref": "#/entities/MutedUser" },
+      "description": "Teacher-moderated muted users."
+    }
+  }
+}
